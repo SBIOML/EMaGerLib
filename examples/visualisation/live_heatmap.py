@@ -34,6 +34,7 @@ from emagerlib.utils.streamer_utils import get_emager_streamer
 from emagerlib.utils.notch import get_notch_freq
 
 from PyQt5 import QtWidgets, QtCore, QtGui
+from emagerlib.utils.qt_app import make_qt_app
 import pyqtgraph as pg
 
 # Default configuration path
@@ -179,7 +180,7 @@ def main(argv=None):
     odh = OnlineDataHandler(shared_memory_items=smi_emg)
     logger.info("Data handler created")
 
-    app = QtWidgets.QApplication([])
+    app = make_qt_app()
     win = LiveHeatmapWindow(odh, fs=cfg.SAMPLING, notch_freq=get_notch_freq(cfg))
     win.show()
     app.exec_()

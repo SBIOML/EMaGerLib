@@ -32,6 +32,7 @@ from libemg.data_handler import OnlineDataHandler
 from libemg.streamers import emagerv3_streamer
 
 from PyQt5 import QtWidgets, QtCore
+from emagerlib.utils.qt_app import make_qt_app
 import pyqtgraph as pg
 
 
@@ -394,7 +395,7 @@ def main():
     odh = OnlineDataHandler(shared_memory_items=smi)
 
     # 3) Qt app
-    app = QtWidgets.QApplication([])
+    app = make_qt_app()
 
     # 4) Rolling buffer, window, workers
     rbuf = RollingBuffer(channels=6, width=args.plot_window, dtype=np.float32)

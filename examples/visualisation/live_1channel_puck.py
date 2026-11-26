@@ -23,6 +23,7 @@ from libemg.data_handler import OnlineDataHandler
 from libemg.streamers import emagerPuck_streamer
 
 from PyQt5 import QtWidgets, QtCore
+from emagerlib.utils.qt_app import make_qt_app
 from PyQt5.QtGui import QFont
 import pyqtgraph as pg
 
@@ -558,7 +559,7 @@ def main():
     # -----------------------------
     # Create Qt app
     # -----------------------------
-    app = QtWidgets.QApplication([])
+    app = make_qt_app()
 
     # -----------------------------
     # Choose Y-axis scale

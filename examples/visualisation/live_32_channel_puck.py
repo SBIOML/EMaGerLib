@@ -27,6 +27,7 @@ from libemg.data_handler import OnlineDataHandler
 from libemg.streamers import emagerPuck_streamer  # must start your streamer process
 
 from PyQt5 import QtWidgets, QtCore
+from emagerlib.utils.qt_app import make_qt_app
 from PyQt5.QtGui import QFont
 import pyqtgraph as pg
 
@@ -341,7 +342,7 @@ def main():
     odh = OnlineDataHandler(shared_memory_items=smi)
 
     # 3) App + scale dialog
-    app = QtWidgets.QApplication([])
+    app = make_qt_app()
 
     scale_dialog = ScaleSelectionDialog()
     result = scale_dialog.exec_()
